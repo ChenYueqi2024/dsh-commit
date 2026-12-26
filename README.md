@@ -1,6 +1,6 @@
 # 🐳 dsh-commit
 
-[下载 v0.2.2](https://github.com/ChenYueqi2024/dsh-commit/releases/tag/v0.2.2) · [配套插件 dsh-memory](https://github.com/ChenYueqi2024/dsh-memory)
+[下载 v0.2.2](https://github.com/ChenYueqi2024/dsh-commit/releases/tag/v0.2.2) · [相关项目 dsh-memory](https://github.com/ChenYueqi2024/dsh-memory)
 
 **暂存你想提交的改动，让 dsh 生成一条中文提交说明，核对后亲手提交。**
 
@@ -93,6 +93,18 @@ Git 安装通过 `prepare` 构建入口。如果 pnpm 拦截构建，将错误�
 从源码开发时运行 `npm ci` 和 `npm test`。当前有 7 个单元测试，CI 也会验证 Git 安装后的入口文件和 bundle patch。
 
 </details>
+
+## ⚙️ 工作方式与边界
+
+插件注册一个工具 `git_commit_message`：读取当前仓库的暂存差异，调用已配置的模型，返回文件数量与中文约定式提交建议。
+
+- 工具本身不执行 `git add`、`git commit` 或 `git push`，由你核对内容后决定如何提交。
+- 使用你在 dsh 中配置的模型凭证，生成说明会产生模型调用用量。
+- 暂存差异会发送到配置的模型服务；暂存前请检查敏感内容。超长差异会按 `maxDiffChars` 截断，建议仍需人工核对。
+
+## 版本与兼容性
+
+当前版本为 [v0.2.2](https://github.com/ChenYueqi2024/dsh-commit/releases/tag/v0.2.2)，支持 Git 安装时自动构建入口。已验证的宿主版本为 dsh 0.2.0-rc.2；其他宿主版本的兼容性需另行验证。
 
 ## License
 
